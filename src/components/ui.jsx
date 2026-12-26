@@ -1,0 +1,7 @@
+import { format, subDays } from 'date-fns'
+export const Bar_ = ({ v, c = 'var(--primary)' }) => <div role="progressbar" aria-valuenow={v} aria-valuemin="0" aria-valuemax="100" className="h-1.5 flex-1 rounded-full bg-line"><div className="h-full rounded-full" style={{ width: `${v}%`, background: c }} /></div>
+export const pct = (d, id) => { const l = d.topics.filter(t => t.subjectId === id); return l.length ? Math.round(l.filter(t => t.completed).length * 100 / l.length) : 0 }
+export const hrs = list => +(list.filter(s => s.status === 'Completed').reduce((t, s) => t + +s.duration, 0) / 60).toFixed(1)
+export const lastDays = (d, n) => Array.from({ length: n }, (_, i) => { const x = subDays(new Date(), n - 1 - i), k = format(x, 'yyyy-MM-dd'); return { label: format(x, 'EEE'), key: k, hours: hrs(d.sessions.filter(s => s.date === k)) } })
+export const Head = ({ title, sub, children }) => <div className="flex flex-wrap items-center justify-between gap-2"><div><h1 className="text-2xl font-bold tracking-tight">{title}</h1><p className="text-sm text-muted">{sub}</p></div><div className="flex gap-2">{children}</div></div>
+export const Stat = ({ icon: I, value, label, c }) => <div className="card flex items-center gap-3"><span className="rounded-full p-2" style={{ background: c + '22', color: c }}><I /></span><div><div className="text-xl font-bold">{value}</div><div className="text-xs text-muted">{label}</div></div></div>
